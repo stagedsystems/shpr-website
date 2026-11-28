@@ -14,15 +14,15 @@ Early Project - Built With Community Feedback - No Spam
 
 ## Recent Birmingham Grocery Deals
 
-- Piggly Wiggly: Chicken Quarters (in-store shelf price) — **$1.99/lb**
+- Publix: Chicken Drumsticks — **$1.99/lb**
 - Walmart: 73% Lean / 27% Fat Ground Beef — **$3.89/lb**
-- Target: Good & Gather Hickory Smoked Spiral-Sliced Bone-In Uncured Ham - 7.5-10.5lbs (shelf price) — **$1.49/lb**
-- Aldi: Russet Potatoes — **$0.35/lb**
-- Publix: Buena Ventura Salted Pollock Fillets — **$5.99/lb**
-- Aldi: Appleton Farms Premium Pork Sausage — **$3.09/lb**
-- Publix: Whole Young Turkey — **$0.59/lb**
+- Walmart: Smithfield — **$1.84/lb**
+- Piggly Wiggly: Fresh Idaho Potatoes — **$0.44/lb**
+- Walmart: Ecuagold Frozen Raw Shrimp Head-on — **$6.58/lb**
+- Publix: Swaggerty's Sausage Patties — **$2.89/lb**
+- Publix: Empire Whole Young Turkey — **$2.89/lb**
 
-Week of Nov 18–26, 2026 — [see all 1223 deals](https://magiccitysavers.com/deals.html)
+Week of Nov 27–Dec 1, 2026 — [see all 288 deals](https://magiccitysavers.com/deals.html)
 
 ## What is Magic City Savers?
 
