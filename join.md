@@ -12,15 +12,15 @@ Early Project - Built With Community Feedback - No Spam
 
 ## Recent Birmingham Grocery Deals
 
-- Publix: Chicken Leg Quarters — **$0.90/lb**
-- Aldi: Fresh Ground Beef Chub — **$2.79/lb**
-- Walmart: Smithfield — **$1.84/lb**
+- Aldi: Tyson Fresh Chicken Breasts — **$1.69/lb**
+- Walmart: 73% Lean / 27% Fat Ground Beef — **$3.89/lb**
+- Publix: Semi-Boneless Half or Whole Ham — **$1.59/lb**
 - Walmart: Fresh Whole Russet Potatoes — **$0.45/lb**
 - Walmart: Ecuagold Frozen Raw Shrimp Head-on — **$6.58/lb**
-- Walmart: Marketside Mild Ground Italian Sausage — **$3.47/lb**
-- Publix: Empire Whole Young Turkey — **$2.89/lb**
+- Piggly Wiggly: Dean's Roll Pork Sausage — **$2.99/lb**
+- Publix: Whole Young Turkey — **$1.29/lb**
 
-Week of Dec 2–8, 2026 — [see all 304 deals](https://magiccitysavers.com/deals.html)
+Week of Dec 9–15, 2026 — [see all 337 deals](https://magiccitysavers.com/deals.html)
 
 Prefer social? [Follow @magiccitysavers on Instagram](https://instagram.com/magiccitysavers)
 
