@@ -12,15 +12,15 @@ Early Project - Built With Community Feedback - No Spam
 
 ## Recent Birmingham Grocery Deals
 
-- Aldi: Tyson Fresh Chicken Breasts — **$1.69/lb**
+- Piggly Wiggly: Fresh Grade A Baking Hens — **$1.49/lb**
 - Walmart: 73% Lean / 27% Fat Ground Beef — **$3.89/lb**
-- Publix: Semi-Boneless Half or Whole Ham — **$1.59/lb**
-- Walmart: Fresh Whole Russet Potatoes — **$0.45/lb**
-- Walmart: Ecuagold Frozen Raw Shrimp Head-on — **$6.58/lb**
-- Piggly Wiggly: Dean's Roll Pork Sausage — **$2.99/lb**
+- Aldi: Appleton Farms Spiral Sliced Hickory Smoked Honey Ham — **$1.49/lb**
+- Aldi: Russet Potatoes — **$0.35/lb**
+- Publix: Buena Ventura Salted Pollock Fillets — **$4.99/lb**
+- Walmart: Great Value Chicken Smoked Sausage — **$3.25/lb**
 - Publix: Whole Young Turkey — **$1.29/lb**
 
-Week of Dec 9–15, 2026 — [see all 337 deals](https://magiccitysavers.com/deals.html)
+Week of Dec 16–24, 2026 — [see all 363 deals](https://magiccitysavers.com/deals.html)
 
 Prefer social? [Follow @magiccitysavers on Instagram](https://instagram.com/magiccitysavers)
 

@@ -70,7 +70,10 @@ SPECIES = (
     ("seafood", ("salmon", "shrimp", "tilapia", "tuna", "scallop", "catfish",
                  "cod", "crab", "snapper", "flounder", "crawfish", "lobster",
                  "oyster", "haddock", "pollock", "mahi", "swai", "whiting")),
-    ("chicken", ("chicken",)),
+    # "Baking Hens" and "Cornish Hens" never say "chicken"; unclassified, the
+    # $1.49/lb baking hens lost the chicken lead to a $1.79/lb roaster for week
+    # ending 2026-12-20. Bounded so it cannot match inside a word.
+    ("chicken", ("chicken", r"\bhens?\b")),
     ("turkey", ("turkey",)),
     # "beef" needs word boundaries or it eats "Beefsteak Tomato", which was
     # published as the cheapest beef deal for week ending 2026-09-06.
