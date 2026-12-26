@@ -15,7 +15,6 @@ Early Project - Built With Community Feedback - No Spam
 - Piggly Wiggly: Fresh Grade A Baking Hens — **$1.49/lb**
 - Walmart: 73% Lean / 27% Fat Ground Beef — **$3.89/lb**
 - Aldi: Appleton Farms Spiral Sliced Hickory Smoked Honey Ham — **$1.49/lb**
-- Aldi: Russet Potatoes — **$0.35/lb**
 - Publix: Buena Ventura Salted Pollock Fillets — **$4.99/lb**
 - Walmart: Great Value Chicken Smoked Sausage — **$3.25/lb**
 - Publix: Whole Young Turkey — **$1.29/lb**

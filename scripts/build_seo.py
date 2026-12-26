@@ -278,7 +278,7 @@ def group_of(deal):
     """Classify an item. See FORMS/SPECIES/CUTS above for why it is three passes."""
     # Produce is never a protein, whatever its name says: "Cape Cod Select
     # Cranberries" matched "cod" and was published as the cheapest seafood for
-    # week ending 2026-11-15. Produce gets its own leader in category_leaders.
+    # week ending 2026-11-15. Produce is excluded from the per-pound leaders entirely.
     if deal.get("category") == PRODUCE_CATEGORY:
         return None
     name = deal["name"].lower()
@@ -334,9 +334,9 @@ def category_leaders(deals):
         best = cheapest(grouped.get(key, []), 1)
         if best:
             out.append((label, best[0]))
-    produce = cheapest([d for d in deals if d["category"] == PRODUCE_CATEGORY], 1)
-    if produce:
-        out.append(("produce", produce[0]))
+    # No produce leader: $/lb is meaningless across produce (a pound of potatoes
+    # is not a pound of asparagus), so a "cheapest produce per pound" is just
+    # whichever item is naturally cheap by weight. Produce stays in the listing.
     # GROUPS is ordered so keyword matching is correct (pork before beef, so a
     # pork "butt steak" is not filed as beef). That is the wrong order to show a
     # reader, who came for chicken and beef, so sort for prominence on the way
