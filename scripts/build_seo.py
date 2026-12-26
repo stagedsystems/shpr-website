@@ -405,6 +405,15 @@ def inject_deals_html(week_ending, stores, leaders):
         raise SystemExit("deals.html: could not find the deals-content main element")
     src = pattern.sub(lambda m: f"{m.group(1)}\n{listing}\n    {m.group(3)}", src)
 
+    # Cloudflare serves static files with max-age=14400 (4h), so a changed
+    # deals.js/styles.css would otherwise run stale next to fresh HTML. Version
+    # the URLs by content hash so any edit is picked up immediately.
+    import hashlib
+    for asset in ("deals.js", "styles.css"):
+        h = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
+        src = re.sub(rf'((?:href|src)="){re.escape(asset)}(?:\?v=\w+)?"',
+                     rf'\g<1>{asset}?v={h}"', src)
+
     path.write_text(src, encoding="utf-8")
     return len(deals)
 
