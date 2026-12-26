@@ -82,27 +82,34 @@ def summary_block(leaders, week_ending, valid_window, count, stores, missing):
     Outside the container it survives, and it is also the block that answers the
     question somebody actually typed.
     """
+    when = esc(valid_window) if valid_window else f"week ending {pretty_date(week_ending)}"
+    intro = f"{count} deals from {esc(', '.join(stores))}."
+    if missing:
+        intro += f" No ad published this week from {esc(', '.join(missing))}."
+
+    return f"""      <h1>Birmingham grocery deals — {when}</h1>
+      <p class="deals-date">{intro}</p>"""
+
+
+def best_block(leaders):
+    """The collapsed 'cheapest per pound' card.
+
+    It sits BELOW the search and group controls, and deals.js hides it while a
+    search is active, so a shopper typing "chicken" never has to scroll past
+    it. It is a <details>, closed by default, so the full text is still in the
+    HTML for crawlers.
+    """
+    if not leaders:
+        return ""
     rows = "\n".join(
         f'          <li class="deals-item"><span class="deals-name">'
         f'{esc(label.capitalize())}</span> — <span class="deals-price">'
         f'${d["per_lb"]:.2f}/lb</span> · {esc(d["name"])} at {esc(d["store"])}'
         f'{" (estimated)" if d["approx"] else ""}</li>'
         for label, d in leaders)
-
-    when = esc(valid_window) if valid_window else f"week ending {pretty_date(week_ending)}"
-    intro = f"{count} deals from {esc(', '.join(stores))}."
-    if missing:
-        intro += f" No ad published this week from {esc(', '.join(missing))}."
-
-    cheapest = ""
-    if rows:
-        cheapest = f"""
-      <section class="card mb-8">
-        <h2 class="text-2xl font-bold mb-4">Cheapest per pound this week</h2>
+    return f"""      <details id="best-deals" class="deals-best">
+        <summary>Cheapest per pound this week</summary>
         <ul class="deals-list">
 {rows}
         </ul>
-      </section>"""
-
-    return f"""      <h1>Birmingham grocery deals — {when}</h1>
-      <p class="deals-date">{intro}</p>{cheapest}"""
+      </details>"""

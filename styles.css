@@ -775,3 +775,44 @@ body {
     font-size: 1rem;
   }
 }
+
+/* Deals page: collapsed "cheapest per pound" card, below the controls */
+.deals-best {
+  margin: 0 0 1rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.deals-best[hidden] {
+  display: none;
+}
+
+.deals-best summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+
+.deals-toggle[hidden] {
+  display: none;
+}
+
+.deals-store-tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--gray-100, #f3f4f6);
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .deals-page h1 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+}

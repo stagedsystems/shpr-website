@@ -363,8 +363,8 @@ def inject_deals_html(week_ending, stores, leaders):
     Two regions, and the split matters. deals.js overwrites #deals-content on
     load, so the full listing goes in there -- with JavaScript the page is
     unchanged, without it the deals are still in the HTML. The summary goes
-    ABOVE that container, where deals.js cannot reach it, so the "cheapest per
-    pound" answer survives for human visitors too.
+    ABOVE that container, where deals.js cannot reach it. The "cheapest per pound"
+    card is a collapsed <details> between the controls and the listing.
 
     Everything outside the markers is hand-maintained and left alone.
     """
@@ -382,15 +382,22 @@ def inject_deals_html(week_ending, stores, leaders):
     summary = region("summary", render.summary_block(
         leaders, week_ending, window, len(deals),
         [s["name"] for s in active], missing))
+    best = region("best", render.best_block(leaders))
     listing = region("deals", render.listing(active))
 
     # The summary sits between the header and the search/group controls.
     marker = '    <div class="deals-controls">'
     if marker not in src:
         raise SystemExit("deals.html: could not find the deals-controls div")
-    src = re.sub(r"      <!-- BEGIN summary:.*?<!-- END summary -->\n", "",
+    src = re.sub(r"      <!-- BEGIN (summary|best):.*?<!-- END \1 -->\n", "",
                  src, flags=re.S)
     src = src.replace(marker, f"{summary}\n{marker}", 1)
+    # The "best" card goes AFTER the controls, just above the listing, so it
+    # never sits between a shopper and the search box.
+    main_marker = '    <main id="deals-content"'
+    if main_marker not in src:
+        raise SystemExit("deals.html: could not find the deals-content main element")
+    src = src.replace(main_marker, f"{best}\n{main_marker}", 1)
 
     pattern = re.compile(
         r'(<main id="deals-content" class="deals-content">)(.*?)(</main>)', re.S)

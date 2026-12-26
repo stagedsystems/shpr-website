@@ -4,6 +4,7 @@
   const content = document.getElementById('deals-content');
   const search = document.getElementById('search');
   const groupToggle = document.getElementById('group-toggle');
+  const bestDeals = document.getElementById('best-deals');
 
   let allDeals = [];
   let groupBy = 'store'; // 'store' or 'category'
@@ -59,6 +60,10 @@
   function render() {
     const query = search ? search.value.toLowerCase().trim() : '';
 
+    // The "cheapest per pound" card never sits between a shopper and their search.
+    if (bestDeals) bestDeals.hidden = !!query;
+    if (groupToggle) groupToggle.hidden = !!query;
+
     // Filter deals
     let filtered = allDeals;
     if (query) {
@@ -72,13 +77,39 @@
 
     let html = '';
 
-    if (groupBy === 'store') {
+    if (query) {
+      html = renderSearch(filtered, query);
+    } else if (groupBy === 'store') {
       html = renderByStore(filtered);
     } else {
       html = renderByCategory(filtered);
     }
 
     content.innerHTML = html;
+  }
+
+  // Lowest per-pound price in the line, or Infinity when it has none.
+  function perLb(deal) {
+    const m = deal.text.match(/\$([\d.]+)\s*\/\s*lb/i);
+    return m ? parseFloat(m[1]) : Infinity;
+  }
+
+  // Search view: one flat list across every store, cheapest per pound first,
+  // each line tagged with its store. Items with no per-pound price come last.
+  function renderSearch(deals, query) {
+    const sorted = deals.slice().sort((a, b) => perLb(a) - perLb(b));
+    const n = sorted.length;
+    let html = `<p class="deals-date">${n} deal${n === 1 ? '' : 's'} for \u201c${escapeHtml(query)}\u201d, cheapest per pound first</p>`;
+    html += '<ul class="deals-list">';
+    for (const deal of sorted) {
+      html += renderDealItem(deal, true);
+    }
+    html += '</ul>';
+    return html;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
   function renderByStore(deals) {
@@ -127,7 +158,7 @@
     return html;
   }
 
-  function renderDealItem(deal) {
+  function renderDealItem(deal, showStore) {
     let cleanText = deal.text
       .replace(/\s*⭐\s*/g, '')
       .replace(/\s*🔁\s*/g, '')
@@ -160,7 +191,8 @@
     if (deal.isFeatured) badges += '<span class="deals-badge">⭐</span>';
     if (deal.isRepeat) badges += '<span class="deals-badge">🔁</span>';
 
-    return `<li class="${classes.join(' ')}">${badges}${cleanText}</li>`;
+    const tag = showStore ? ` <span class="deals-store-tag">${deal.store}</span>` : '';
+    return `<li class="${classes.join(' ')}">${badges}${cleanText}${tag}</li>`;
   }
 
   function bindEvents() {
