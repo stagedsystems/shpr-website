@@ -12,14 +12,14 @@ Early Project - Built With Community Feedback - No Spam
 
 ## Recent Birmingham Grocery Deals
 
-- Piggly Wiggly: Fresh Grade A Baking Hens — **$1.49/lb**
+- Aldi: Fresh Family Pack Chicken Breasts — **$1.99/lb**
 - Walmart: 73% Lean / 27% Fat Ground Beef — **$3.89/lb**
-- Aldi: Appleton Farms Spiral Sliced Hickory Smoked Honey Ham — **$1.49/lb**
-- Publix: Buena Ventura Salted Pollock Fillets — **$4.99/lb**
+- Publix: Semi-Boneless Ham Half — **$1.59/lb**
+- Walmart: Ecuagold Frozen Raw Shrimp Head-on — **$6.58/lb**
 - Walmart: Great Value Chicken Smoked Sausage — **$3.25/lb**
-- Publix: Whole Young Turkey — **$1.29/lb**
+- Publix: Jennie-O Ground Turkey — **$3.66/lb**
 
-Week of Dec 16–24, 2026 — [see all 363 deals](https://magiccitysavers.com/deals.html)
+Week of Dec 26, 2026–Jan 1, 2027 — [see all 333 deals](https://magiccitysavers.com/deals.html)
 
 Prefer social? [Follow @magiccitysavers on Instagram](https://instagram.com/magiccitysavers)
 
