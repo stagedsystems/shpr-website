@@ -794,19 +794,21 @@ body {
   padding: 0.25rem 0;
 }
 
-.deals-toggle[hidden] {
-  display: none;
-}
-
-.deals-store-tag {
+.deals-low-tag {
   display: inline-block;
   margin-left: 0.5rem;
   padding: 0 0.5rem;
   font-size: 0.75rem;
+  font-weight: 600;
   border-radius: 999px;
-  background: var(--gray-100, #f3f4f6);
-  color: var(--gray-600);
+  border: 1px solid var(--teal);
+  color: var(--teal);
   white-space: nowrap;
+}
+
+.deals-low-overall {
+  background: var(--teal);
+  color: var(--white);
 }
 
 @media (max-width: 640px) {

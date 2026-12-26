@@ -62,7 +62,6 @@
 
     // The "cheapest per pound" card never sits between a shopper and their search.
     if (bestDeals) bestDeals.hidden = !!query;
-    if (groupToggle) groupToggle.hidden = !!query;
 
     // Filter deals
     let filtered = allDeals;
@@ -77,9 +76,9 @@
 
     let html = '';
 
-    if (query) {
-      html = renderSearch(filtered, query);
-    } else if (groupBy === 'store') {
+    markLowest(filtered, !!query);
+
+    if (groupBy === 'store') {
       html = renderByStore(filtered);
     } else {
       html = renderByCategory(filtered);
@@ -88,28 +87,33 @@
     content.innerHTML = html;
   }
 
+  // While searching, tag the lowest $/lb across ALL stores ("Lowest $/lb")
+  // and each other store's own lowest ("Store low"), so groups stay intact
+  // but the cheapest option is easy to spot. Ties all get the tag.
+  function markLowest(deals, searching) {
+    for (const d of deals) d.lowTag = '';
+    if (!searching) return;
+    const storeMin = {};
+    let overall = Infinity;
+    for (const d of deals) {
+      const p = perLb(d);
+      if (p === Infinity) continue;
+      overall = Math.min(overall, p);
+      storeMin[d.store] = Math.min(storeMin[d.store] ?? Infinity, p);
+    }
+    if (overall === Infinity) return;
+    const stores = Object.keys(storeMin).length;
+    for (const d of deals) {
+      const p = perLb(d);
+      if (p === overall) d.lowTag = 'overall';
+      else if (stores > 1 && p === storeMin[d.store]) d.lowTag = 'store';
+    }
+  }
+
   // Lowest per-pound price in the line, or Infinity when it has none.
   function perLb(deal) {
     const m = deal.text.match(/\$([\d.]+)\s*\/\s*lb/i);
     return m ? parseFloat(m[1]) : Infinity;
-  }
-
-  // Search view: one flat list across every store, cheapest per pound first,
-  // each line tagged with its store. Items with no per-pound price come last.
-  function renderSearch(deals, query) {
-    const sorted = deals.slice().sort((a, b) => perLb(a) - perLb(b));
-    const n = sorted.length;
-    let html = `<p class="deals-date">${n} deal${n === 1 ? '' : 's'} for \u201c${escapeHtml(query)}\u201d, cheapest per pound first</p>`;
-    html += '<ul class="deals-list">';
-    for (const deal of sorted) {
-      html += renderDealItem(deal, true);
-    }
-    html += '</ul>';
-    return html;
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
   function renderByStore(deals) {
@@ -158,7 +162,7 @@
     return html;
   }
 
-  function renderDealItem(deal, showStore) {
+  function renderDealItem(deal) {
     let cleanText = deal.text
       .replace(/\s*⭐\s*/g, '')
       .replace(/\s*🔁\s*/g, '')
@@ -191,7 +195,9 @@
     if (deal.isFeatured) badges += '<span class="deals-badge">⭐</span>';
     if (deal.isRepeat) badges += '<span class="deals-badge">🔁</span>';
 
-    const tag = showStore ? ` <span class="deals-store-tag">${deal.store}</span>` : '';
+    const tag = deal.lowTag === 'overall'
+      ? ' <span class="deals-low-tag deals-low-overall">Lowest $/lb</span>'
+      : deal.lowTag === 'store' ? ' <span class="deals-low-tag">Store low</span>' : '';
     return `<li class="${classes.join(' ')}">${badges}${cleanText}${tag}</li>`;
   }
 
