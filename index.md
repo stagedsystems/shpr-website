@@ -14,14 +14,14 @@ Early Project - Built With Community Feedback - No Spam
 
 ## Recent Birmingham Grocery Deals
 
-- Aldi: Fresh Family Pack Chicken Breasts — **$1.99/lb**
+- Publix: Chicken Drumsticks — **$1.99/lb**
 - Walmart: 73% Lean / 27% Fat Ground Beef — **$3.89/lb**
-- Publix: Semi-Boneless Ham Half — **$1.59/lb**
-- Walmart: Ecuagold Frozen Raw Shrimp Head-on — **$6.58/lb**
-- Walmart: Great Value Chicken Smoked Sausage — **$3.25/lb**
-- Publix: Jennie-O Ground Turkey — **$3.66/lb**
+- Piggly Wiggly: Fresh Boston Butt Pork Roast — **$1.49/lb**
+- Publix: GreenWise Pacific Whiting Fillets — **$5.50/lb**
+- Publix: Country-Style Fresh Pork Sausage — **$2.85/lb**
+- Walmart: Butterball Ground Turkey 85/15% Tray — **$3.99/lb**
 
-Week of Dec 26, 2026–Jan 1, 2027 — [see all 333 deals](https://magiccitysavers.com/deals.html)
+Week of Dec 28, 2026–Jan 5, 2027 — [see all 303 deals](https://magiccitysavers.com/deals.html)
 
 ## What is Magic City Savers?
 
